@@ -1,0 +1,67 @@
+@use './vars.scss';
+@use './adaptive.scss';
+
+
+:root {
+
+    body {
+        margin: 0;
+        min-width: 549px;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Times New Roman', Times, serif;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: var(--h1-font-size);
+        line-height: var(--h1-line-height);
+    }
+
+    h2 {
+        font-size: var(--h2-font-size);
+        line-height: var(--h2-line-height);
+    }
+
+    h3 {
+        font-size: var(--h3-font-size);
+        line-height: var(--h3-line-height);
+    }
+
+    .ant-table-content, .ant-form {
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+    }
+
+    .ant-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        justify-content: center;
+        align-items: center;
+        padding: 48px 24px;
+        
+        .ant-form-item {
+            width: 100%;
+            margin: 0;
+        
+            .ant-picker, .ant-select {
+                width: 100%;
+            }
+        
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .page-content {
+        padding: 128px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+    }
+}
