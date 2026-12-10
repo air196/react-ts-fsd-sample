@@ -3,10 +3,9 @@ import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { apiDateFormat, displayDateFormat } from '../../shared/dayjs';
 
-import { Form, Select, Table, Button, DatePicker } from 'antd';
-import type { TableProps } from 'antd/lib/table';
+import { Form, Select, Button, DatePicker } from 'antd';
 
-import { type CurrenciesFilter, type Currency, getCurrencyValues } from '../../entities/currencies';
+import { type CurrenciesFilter, getCurrencyValues } from '../../entities/currencies';
 
 import { useGetRequestResult } from '../../shared/axios-result';
 
@@ -57,17 +56,6 @@ export default function CurrenciesPage() {
         showErrorMessage(`При загрузке произошла ошибка: ${error?.message ?? ''}`);
     }, [error]);
 
-    const columns: TableProps<Currency>['columns'] = [
-        {
-            title: 'Дата',
-            render: (cur: Currency) => `${dayjs(cur.date, apiDateFormat).format(displayDateFormat)}`
-        },
-        {
-            title: 'Курс',
-            dataIndex: 'value'
-        }
-    ];
-
     return <>
         <title>Курсы валют</title>
         <Header />
@@ -113,12 +101,19 @@ export default function CurrenciesPage() {
                         >Обновить</Button>
                 </Form>
 
-                <Table
-                    id='currencies-table'
-                    columns={columns}
-                    dataSource={data?.results ?? []}
-                    pagination={false}
-                />
+                {data?.results && <>
+                    <div id='currencies-table'>
+                    {
+                        data?.results.map(cur => <div className='currencies-table-column'>
+                            <div className='currencies-table-cell'>{dayjs(cur.date, apiDateFormat).format(displayDateFormat)}</div>
+                            <div className='currencies-table-cell'>{cur.value}</div>
+                        </div>
+                        )
+                    }
+                    </div>
+                </>}
+
+                
             </div>
         </div>
     </>

@@ -5,6 +5,36 @@
     }
 
     #currencies-table {
-        width: 260px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: max-content;
+        max-width: 75%;
+        row-gap: 16px;
+
+        .currencies-table-column {
+            display: flex;
+            flex-direction: column;
+
+            .currencies-table-cell {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                padding: 8px 16px;
+                box-shadow:
+                    1px 0 0 0 var(--ant-form-border-color),
+                    0 1px 0 0 var(--ant-form-border-color),
+                    1px 1px 0 0 var(--ant-form-border-color),
+                    1px 0 0 0 var(--ant-form-border-color) inset,
+                    0 1px 0 0 var(--ant-form-border-color) inset;
+                cursor: default;
+
+                &:first-of-type {
+                    background: #f4f4f4;
+                    font-weight: bold;
+                }
+            }
+        }
     }
 }
