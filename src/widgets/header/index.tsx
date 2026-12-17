@@ -1,3 +1,5 @@
+/// <reference types="vite-plugin-svgr/client" />
+
 import { NavLink } from 'react-router';
 
 import Logo from '../../shared/assets/images/my-company-logo.svg?react';
