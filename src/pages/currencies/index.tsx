@@ -25,8 +25,8 @@ export default function CurrenciesPage() {
     };
 
     const [curCode, setCurCode] = useState(defaultFilter.code);
-    const [beginDate, setBeginDate] = useState(defaultFilter.date_from);
-    const [endDate, setEndDate] = useState(defaultFilter.date_to);
+    const [beginDate, setBeginDate] = useState(defaultFilter.dateFrom);
+    const [endDate, setEndDate] = useState(defaultFilter.dateTo);
 
     const [filter, setFilter] = useState<CurrenciesFilter | undefined>(undefined);
 
