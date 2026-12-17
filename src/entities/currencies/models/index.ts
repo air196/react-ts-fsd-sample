@@ -1,6 +1,3 @@
-import { Dayjs } from 'dayjs';
-
-
 export type Currency = {
     code: string
     value: number

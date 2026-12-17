@@ -1,0 +1,23 @@
+#employees-page {
+
+    #employees-filter-form {
+        width: 500px;
+
+        #employees-filter-form-buttons {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            justify-self: center;
+        }
+    }
+
+    #employees-table {
+        .employee-remove-button {
+            background: #e66;
+
+            svg {
+                color: #2c2c2c;
+            }
+        }
+    }
+}
