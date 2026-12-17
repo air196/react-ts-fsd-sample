@@ -20,8 +20,8 @@ export default function CurrenciesPage() {
 
     const defaultFilter: CurrenciesFilter = {
         code: 'USD',
-        date_from: dayjs().add(-7, 'day').format(apiDateFormat),
-        date_to: dayjs().format(apiDateFormat)
+        dateFrom: dayjs().add(-7, 'day').format(apiDateFormat),
+        dateTo: dayjs().format(apiDateFormat)
     };
 
     const [curCode, setCurCode] = useState(defaultFilter.code);
@@ -33,8 +33,8 @@ export default function CurrenciesPage() {
     function getCurrentFilter() {
         return {
             code: curCode,
-            date_from: beginDate,
-            date_to: endDate
+            dateFrom: beginDate,
+            dateTo: endDate
         } as CurrenciesFilter;
     };
 

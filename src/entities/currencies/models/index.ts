@@ -9,8 +9,8 @@ export type Currency = {
 
 export type CurrenciesFilter = {
     code: string
-    date_from: string
-    date_to: string
+    dateFrom: string
+    dateTo: string
 }
 
 export type CurrenciesResult = {
