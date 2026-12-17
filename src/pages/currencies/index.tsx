@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { apiDateFormat, displayDateFormat } from '../../shared/dayjs';
 
-import { Form, Select, Button, DatePicker } from 'antd';
+import { Form, Select, Button, DatePicker, Typography } from 'antd';
 
 import { type CurrenciesFilter, getCurrencyValues } from '../../entities/currencies';
 
@@ -16,7 +16,9 @@ import Header from '../../widgets/header';
 import './index.scss';
 
 
-export default function CurrenciesPage() {
+export const CurrenciesPage = () => {
+
+    const { Title } = Typography;
 
     const defaultFilter: CurrenciesFilter = {
         code: 'USD',
@@ -62,10 +64,10 @@ export default function CurrenciesPage() {
         <div id='currencies-page' className='page'>
             <div className='page-content'>
 
-                <h1>Курсы валют</h1>
+                <Title level={1}>Курсы валют</Title>
 
                 <Form id='currencies-filter-form'>
-                    <h2>Параметры</h2>
+                    <Title level={2}>Параметры</Title>
                     <Form.Item label='Валюта'>
                         <Select
                             key={`cur-selected-${curCode}`}
