@@ -7,7 +7,7 @@ import { Form, Select, Button, DatePicker } from 'antd';
 
 import { type CurrenciesFilter, getCurrencyValues } from '../../entities/currencies';
 
-import { useGetRequestResult } from '../../shared/axios-result';
+import { useGetAxiosRequestResult } from '../../shared/axios-result';
 
 import { showErrorMessage } from '../../shared/alerts';
 
@@ -42,19 +42,19 @@ export default function CurrenciesPage() {
         setFilter(getCurrentFilter());
     };
 
-    const [data, loading, error, fetchData] = useGetRequestResult(getCurrencyValues);
+    const currencies = useGetAxiosRequestResult(getCurrencyValues);
 
     useEffect(() => {
         if (!filter)
             return;
-        fetchData(filter);
+        currencies.execute(filter);
     }, [filter]);
 
     useEffect(() => {
-        if (!error)
+        if (!currencies.error)
             return;
-        showErrorMessage(`При загрузке произошла ошибка: ${error?.message ?? ''}`);
-    }, [error]);
+        showErrorMessage(`При загрузке произошла ошибка: ${currencies.error?.message ?? ''}`);
+    }, [currencies.error]);
 
     return <>
         <title>Курсы валют</title>
@@ -96,15 +96,15 @@ export default function CurrenciesPage() {
                         />
                     </Form.Item>
                         <Button
-                            loading={loading}
+                            loading={currencies.loading}
                             onClick={updateFilter}
                         >Обновить</Button>
                 </Form>
 
-                {data?.results && <>
+                {currencies.result?.results && <>
                     <div id='currencies-table'>
                     {
-                        data?.results.map(cur => <div className='currencies-table-column'>
+                        currencies.result.results.map(cur => <div className='currencies-table-column'>
                             <div className='currencies-table-cell'>{dayjs(cur.date, apiDateFormat).format(displayDateFormat)}</div>
                             <div className='currencies-table-cell'>{cur.value}</div>
                         </div>
@@ -112,7 +112,6 @@ export default function CurrenciesPage() {
                     }
                     </div>
                 </>}
-
                 
             </div>
         </div>
