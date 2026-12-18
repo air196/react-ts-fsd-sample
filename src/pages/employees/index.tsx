@@ -11,6 +11,8 @@ import { EmployeesStore } from '../../entities/employees-departments/stores/empl
 
 import type { Employee } from '../../entities/employees-departments';
 
+import { AddEmployeeModal } from '../../entities/employees-departments/ui/employees/add-employee-modal';
+
 import { showErrorMessage } from '../../shared/alerts';
 
 import Header from '../../widgets/header';
@@ -55,6 +57,8 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
 
                 <Title level={1}>Сотрудники</Title>
 
+                <AddEmployeeModal store={store} />
+
                 <Form id='employees-filter-form'>
                     <Title level={2}>Параметры</Title>
                     <Form.Item label='ФИО'>
@@ -79,12 +83,10 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                             mode={['date', 'date']}
                             allowClear
                             allowEmpty
-                            format={(val) => {return val.format(displayDateFormat)}}
-                            onChange={(dates) => {
-                                store.employeesFilter.birthDate = !dates ? undefined : {
-                                    start: dates[0] ? dates[0].format(apiDateFormat) : undefined,
-                                    end: dates[1] ? dates[1].format(apiDateFormat) : undefined
-                                }
+                            format={val => val.format(displayDateFormat)}
+                            onChange={dates => store.employeesFilter.birthDate = !dates ? undefined : {
+                                start: dates[0] ? dates[0].format(apiDateFormat) : undefined,
+                                end: dates[1] ? dates[1].format(apiDateFormat) : undefined
                             }}
                             disabledDate={date => date > dayjs()}
                         />
@@ -196,6 +198,11 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                         }
                     ]}
                 />
+
+                <Button
+                    id='add-employee-show-modal-button'
+                    onClick={store.showAddEmployeeModal}
+                >Добавить</Button>
                 
             </div>
         </div>

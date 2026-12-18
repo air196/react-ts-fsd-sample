@@ -29,8 +29,9 @@ export type Employee = {
 
 export type EmployeeToAdd = {
     fio: string
-    birhtDate: string
+    birthDate: string
     departmentId: number
+    salary: number
 }
 
 export type EmployeesFilter = {

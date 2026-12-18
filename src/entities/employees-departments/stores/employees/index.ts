@@ -1,6 +1,7 @@
 import type { EntitiesIds } from '../../../common/models';
-import type { DepartmentsFilter, Employee, EmployeesFilter } from '../../models';
-import { getDepartments, getEmployees, removeEmployees } from '../../api';
+import type { DepartmentsFilter, Employee, EmployeesFilter, EmployeeToAdd } from '../../models';
+import { addEmployee, getDepartments, getEmployees, removeEmployees } from '../../api';
+import type { NullableFields } from '../../../../shared/nullable-fields-type';
 import { AxiosRequestResult } from '../../../../shared/axios-result';
 import { makeAutoObservable } from 'mobx';
 
@@ -102,8 +103,70 @@ export class EmployeesStore {
         await this._removeEmployees.execute(ids);
     }
 
+
+    private _addEmployee = new AxiosRequestResult(addEmployee);
+
+    private static get _addEmployeeModalDefaultData(): NullableFields<EmployeeToAdd> {
+        return {
+            fio: undefined,
+            birthDate: undefined,
+            departmentId: undefined,
+            salary: undefined
+        }
+    };
+
+    addEmployeeModalData: NullableFields<EmployeeToAdd> = EmployeesStore._addEmployeeModalDefaultData;
+
+    resetAddEmployeeModalData() {
+        this.addEmployeeModalData = EmployeesStore._addEmployeeModalDefaultData;
+    }
+
+    get addEmployeeModalDataValid() {
+        return (this.addEmployeeModalData.fio?.length ?? 0) > 0
+            && this.addEmployeeModalData.birthDate !== undefined //TODO: сравнить с текущей датой
+            && this.addEmployeeModalData.departmentId !== undefined
+            && this.addEmployeeModalData.salary !== undefined;
+    }
+
+    private _addEmployeeModalVisible = false;
+
+    get addEmployeeModalVisible() { return this._addEmployeeModalVisible; }
+
+    showAddEmployeeModal() {
+        this._addEmployeeModalVisible = true;
+    }
+
+    hideAddEmployeeModal() {
+        this._addEmployeeModalVisible = false;
+    }
+
+    get employeeAdding() {
+        return this._addEmployee.loading;
+    }
+
+    get employeeAddingError() {
+        return this._addEmployee.error;
+    }
+
+    async addEmployee() {
+        if (!this.addEmployeeModalDataValid)
+            throw new Error('Данные сотрудника указаны некорректно');
+        await this._addEmployee.execute({
+            fio: this.addEmployeeModalData.fio!,
+            birthDate: this.addEmployeeModalData.birthDate!,
+            departmentId: this.addEmployeeModalData.departmentId!,
+            salary: this.addEmployeeModalData.salary!
+        })
+        .then(async () => {
+            this._addEmployeeModalVisible = false;
+            this.resetAddEmployeeModalData();
+            await this.updateEmployees();
+        });
+    }
+
+
     constructor() {
-        makeAutoObservable(this);
+        makeAutoObservable(this, {}, { autoBind: true });
         //TODO: при необходимости сразу загрузить отделы и сотрудников
     }
 }
