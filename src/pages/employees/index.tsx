@@ -15,8 +15,6 @@ import { AddEmployeeModal } from '../../entities/employees-departments/ui/employ
 
 import { showErrorMessage, showSuccessMessage } from '../../shared/alerts';
 
-import Header from '../../widgets/header';
-
 import './index.scss';
 
 
@@ -38,7 +36,6 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
 
     return <>
         <title>Сотрудники</title>
-        <Header />
         <div id='employees-page' className='page'>
             <div className='page-content'>
 

@@ -12,8 +12,6 @@ import { AddDepartmentModal } from '../../entities/employees-departments/ui/depa
 
 import { showErrorMessage, showSuccessMessage } from '../../shared/alerts';
 
-import Header from '../../widgets/header';
-
 import './index.scss';
 
 
@@ -28,7 +26,6 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
 
     return <>
         <title>Отделы</title>
-        <Header />
         <div id='departments-page' className='page'>
             <div className='page-content'>
 

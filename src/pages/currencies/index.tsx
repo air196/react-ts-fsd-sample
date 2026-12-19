@@ -12,8 +12,6 @@ import { useGetAxiosRequestResult } from '../../shared/axios-result';
 
 import { showErrorMessage } from '../../shared/alerts';
 
-import Header from '../../widgets/header';
-
 import './index.scss';
 
 
@@ -61,7 +59,6 @@ export const CurrenciesPage = () => {
 
     return <>
         <title>Курсы валют</title>
-        <Header />
         <div id='currencies-page' className='page'>
             <div className='page-content'>
 
