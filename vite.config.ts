@@ -10,7 +10,7 @@ export default defineConfig(({mode}) => {
     plugins: [react(), svgr()],
     server: {
       port: Number(env.PORT) || undefined,
-      open: '/employees'
+      open: '/departments'
     },
     envPrefix: 'APP_'
   }
