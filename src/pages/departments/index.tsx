@@ -42,11 +42,10 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
                         <Input
                             id='departments-filter-form-name-input'
                             type='text'
-                            key={store.departmentsFilter.searchByName ?? ''}
-                            defaultValue={store.departmentsFilter.searchByName ?? ''}
                             allowClear
                             placeholder='Не указано'
-                            onBlur={e => store.departmentsFilter.searchByName = e.target.value ?? ''}
+                            value={store.departmentsFilter.searchByName ?? ''}
+                            onChange={e => store.departmentsFilter.searchByName = e.target.value ?? ''}
                         />
                     </Form.Item>
                     <Form.Item>
