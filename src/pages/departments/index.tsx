@@ -40,7 +40,7 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
                     <Title level={2}>Параметры</Title>
                     <Form.Item label='Наименование'>
                         <Input
-                            id='departments-filter-form-name'
+                            id='departments-filter-form-name-input'
                             type='text'
                             key={store.departmentsFilter.searchByName ?? ''}
                             defaultValue={store.departmentsFilter.searchByName ?? ''}
@@ -52,12 +52,12 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
                     <Form.Item>
                         <div className='filter-form-buttons-container'>
                             <Button
-                                id='departments-filter-form-button-update'
+                                id='departments-filter-form-update-button'
                                 type='primary'
                                 onClick={async () => await store.updateDepartments()}
                             >Обновить</Button>
                             <Button
-                                id='departments-filter-form-button-reset'
+                                id='departments-filter-form-reset-button'
                                 type='default'
                                 onClick={async () => {
                                     store.resetDepartmentsFilter();

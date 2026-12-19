@@ -24,7 +24,7 @@ export const AddEmployeeModal = observer(({ store }: { store: EmployeesStore }) 
         <Form id='add-employee-form'>
             <Form.Item label='ФИО'>
                 <Input
-                    id='add-employee-form-fio'
+                    id='add-employee-form-fio-input'
                     type='text'
                     allowClear
                     placeholder='Не указано'
@@ -34,7 +34,7 @@ export const AddEmployeeModal = observer(({ store }: { store: EmployeesStore }) 
             </Form.Item>
             <Form.Item label='Дата рождения'>
                 <DatePicker
-                    id='add-employee-form-birth-date'
+                    id='add-employee-form-birth-date-picker'
                     mode={'date'}
                     allowClear
                     format={val => val.format(displayDateFormat)}
@@ -45,7 +45,7 @@ export const AddEmployeeModal = observer(({ store }: { store: EmployeesStore }) 
             </Form.Item>
             <Form.Item label='Отдел'>
                 <Select
-                    id='add-employee-form-department'
+                    id='add-employee-form-department-select'
                     options={store.departments?.data.map(d => { return { value: d.id, label: d.name } }) ?? []}
                     allowClear
                     placeholder='Не указан'
@@ -57,7 +57,7 @@ export const AddEmployeeModal = observer(({ store }: { store: EmployeesStore }) 
             </Form.Item>
             <Form.Item label='Зарплата'>
                 <InputNumber
-                    id='add-employee-form-salary'
+                    id='add-employee-form-salary-input'
                     min={0}
                     step={1}
                     allowClear
@@ -68,7 +68,7 @@ export const AddEmployeeModal = observer(({ store }: { store: EmployeesStore }) 
                 />
             </Form.Item>
             <Button
-                id='add-employee-form-button-add'
+                id='add-employee-form-add-button'
                 onClick={async () =>
                     await store.addEmployee()
                     .then(() => {

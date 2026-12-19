@@ -71,6 +71,7 @@ export const CurrenciesPage = () => {
                     <Title level={2}>Параметры</Title>
                     <Form.Item label='Валюта'>
                         <Select
+                            id='currencies-filter-form-code-select'
                             key={`cur-selected-${curCode}`}
                             options={[
                                 { label: 'Доллар, $', value: 'USD' },
@@ -83,6 +84,7 @@ export const CurrenciesPage = () => {
                     </Form.Item>
                     <Form.Item label='Даты'>
                         <DatePicker.RangePicker
+                            id='currencies-filter-form-dates-picker'
                             key={`date-range-picker-${beginDate}-${endDate}`}
                             defaultValue={[dayjs(beginDate, apiDateFormat), dayjs(endDate, apiDateFormat)]}
                             mode={['date', 'date']}
@@ -99,6 +101,7 @@ export const CurrenciesPage = () => {
                         />
                     </Form.Item>
                         <Button
+                            id='currencies-filter-form-update-button'
                             loading={currencies.loading}
                             onClick={updateFilter}
                         >Обновить</Button>

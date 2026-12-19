@@ -21,7 +21,7 @@ export const AddDepartmentModal = observer(({ store }: { store: DepartmentsStore
         <Form id='add-department-form'>
             <Form.Item label='Наименование'>
                 <Input
-                    id='add-department-form-name'
+                    id='add-department-form-name-input'
                     type='text'
                     allowClear
                     placeholder='Не указано'
@@ -30,7 +30,7 @@ export const AddDepartmentModal = observer(({ store }: { store: DepartmentsStore
                 />
             </Form.Item>
             <Button
-                id='add-department-form-button-add'
+                id='add-department-form-add-button'
                 onClick={async () =>
                     await store.addDepartment()
                     .then(() => {
