@@ -24,11 +24,6 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
 
     const { Title } = Typography;
 
-    useEffect(() => {
-        store.updateDepartments();
-        store.updateEmployees();
-    }, []);
-
     const tempDepartmentsIdsRef = useRef(store.employeesFilter.departments);
 
     useEffect(() => {

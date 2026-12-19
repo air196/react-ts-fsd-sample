@@ -167,6 +167,7 @@ export class EmployeesStore {
 
     constructor() {
         makeAutoObservable(this, {}, { autoBind: true });
-        //TODO: при необходимости сразу загрузить отделы и сотрудников
+        this.updateDepartments();
+        this.updateEmployees();
     }
 }
