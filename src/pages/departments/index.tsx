@@ -122,3 +122,6 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
         </div>
     </>
 });
+
+
+export default DepartmentsPage;

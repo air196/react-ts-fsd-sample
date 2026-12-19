@@ -198,3 +198,6 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
         </div>
     </>
 });
+
+
+export default EmployeesPage;

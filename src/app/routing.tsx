@@ -1,18 +1,30 @@
+import { lazy } from 'react';
+
 import { BrowserRouter, Routes, Route } from 'react-router';
 
-import { CurrenciesPage, EmployeesPage, DepartmentsPage, NotFoundPage } from '../pages';
+import { lazyComponentWithStore } from '../shared/lazy-component-with-store';
 
-import { EmployeesStore, DepartmentsStore } from '../entities/employees-departments/stores';
+
+const LazyEmployeesPage = lazyComponentWithStore(
+    () => import('../pages').then((m) => m.EmployeesPage),
+    () => import('../entities/employees-departments/stores').then((m) => m.EmployeesStore)
+);
+const LazyDepartmentsPage = lazyComponentWithStore(
+    () => import('../pages').then((m) => m.DepartmentsPage),
+    () => import('../entities/employees-departments/stores').then((m) => m.DepartmentsStore)
+);
+const LazyCurrenciesPage = lazy(() => import('../pages/currencies'));
+const LazyNotFoundPage = lazy(() => import('../pages/not-found'));
 
 
 export const Routing = () => {
     return <BrowserRouter>
         <Routes>
-            <Route path='currencies' element={<CurrenciesPage />} />
-            <Route path='employees' element={<EmployeesPage store={new EmployeesStore} />} />
-            <Route path='departments' element={<DepartmentsPage store={new DepartmentsStore} />} />
+            <Route path='employees' element={<LazyEmployeesPage />} />
+            <Route path='departments' element={<LazyDepartmentsPage />} />
+            <Route path='currencies' element={<LazyCurrenciesPage />} />
             
-            <Route path='*' element={<NotFoundPage />} />
+            <Route path='*' element={<LazyNotFoundPage />} />
         </Routes>
     </BrowserRouter>
 }
