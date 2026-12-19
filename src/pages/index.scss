@@ -1,0 +1,13 @@
+.filter-form-buttons-container {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-self: center;
+}
+
+.table-row-remove-button {
+    background: #e66;
+    svg {
+        color: #2c2c2c;
+    }
+}

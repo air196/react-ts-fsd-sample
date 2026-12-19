@@ -50,7 +50,7 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
                         />
                     </Form.Item>
                     <Form.Item>
-                        <div id='departments-filter-form-buttons'>
+                        <div className='filter-form-buttons-container'>
                             <Button
                                 id='departments-filter-form-button-update'
                                 type='primary'
@@ -94,7 +94,7 @@ export const DepartmentsPage = observer(({ store }: { store: DepartmentsStore })
                         {
                             title: 'Удалить',
                             render: (row: Department) => <Button
-                                className='department-remove-button'
+                                className='table-row-remove-button'
                                 icon={<DeleteOutlined />}
                                 onClick={async () =>
                                     await store.removeDepartments({ids: [row.id]})

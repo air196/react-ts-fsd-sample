@@ -1,23 +1,8 @@
-#departments-page {
+@use '../index.scss';
 
+
+#departments-page {
     #departments-filter-form {
         width: 600px;
-
-        #departments-filter-form-buttons {
-            display: flex;
-            flex-direction: row;
-            gap: 16px;
-            justify-self: center;
-        }
-    }
-
-    #departments-table {
-        .department-remove-button {
-            background: #e66;
-
-            svg {
-                color: #2c2c2c;
-            }
-        }
     }
 }
