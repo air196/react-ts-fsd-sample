@@ -7,7 +7,7 @@ import Header from '../../widgets/header';
 import './index.scss';
 
 
-export default function NotFoundPage() {
+export const NotFoundPage = () => {
 
     const { Title } = Typography;
 

@@ -1,17 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 
-import { CurrenciesPage } from '../pages/currencies';
+import { CurrenciesPage, EmployeesPage, DepartmentsPage, NotFoundPage } from '../pages';
 
-import { EmployeesPage } from '../pages/employees';
-import { EmployeesStore } from '../entities/employees-departments/stores/employees';
-
-import { DepartmentsPage } from '../pages/departments';
-import { DepartmentsStore } from '../entities/employees-departments/stores/departments';
-
-import NotFoundPage from '../pages/not-found';
+import { EmployeesStore, DepartmentsStore } from '../entities/employees-departments/stores';
 
 
-export default function Routing() {
+export const Routing = () => {
     return <BrowserRouter>
         <Routes>
             <Route path='currencies' element={<CurrenciesPage />} />
