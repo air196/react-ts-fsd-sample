@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router';
+
 import { Typography } from 'antd';
+
 import Header from '../../widgets/header';
 
 import './index.scss';

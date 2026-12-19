@@ -1,7 +1,10 @@
 import { observer } from 'mobx-react-lite';
+
 import { DepartmentsStore } from '../../../stores/departments';
-import { showErrorMessage, showSuccessMessage } from '../../../../../shared/alerts';
+
 import { Modal, Form, Input, Button } from 'antd';
+
+import { showErrorMessage, showSuccessMessage } from '../../../../../shared/alerts';
 
 import './index.scss';
 

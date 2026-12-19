@@ -1,5 +1,6 @@
 import type { Pagination, OptionalDatesRange } from '../../common/models';
 
+
 export type Department = {
     id: number
     name: string

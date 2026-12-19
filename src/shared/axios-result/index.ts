@@ -1,6 +1,8 @@
 import { useState, useSyncExternalStore } from 'react';
 import { makeAutoObservable, runInAction, type AnnotationsMap, type CreateObservableOptions } from 'mobx';
+
 import type { AxiosResponse, AxiosError } from 'axios';
+
 
 export class AxiosRequestResult<TData, TParams extends unknown[] = [], TError = AxiosError> {
     result: TData | undefined = undefined;

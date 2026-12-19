@@ -1,9 +1,13 @@
 import { observer } from 'mobx-react-lite';
+
 import { EmployeesStore } from '../../../stores/employees';
-import { showErrorMessage, showSuccessMessage } from '../../../../../shared/alerts';
+
 import { Modal, Form, Input, InputNumber, DatePicker, Select, Button } from 'antd';
-import { apiDateFormat, displayDateFormat } from '../../../../../shared/dayjs';
+
+import { showErrorMessage, showSuccessMessage } from '../../../../../shared/alerts';
+
 import dayjs from 'dayjs';
+import { apiDateFormat, displayDateFormat } from '../../../../../shared/dayjs';
 
 import './index.scss';
 

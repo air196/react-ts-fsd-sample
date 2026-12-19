@@ -5,8 +5,9 @@ import { apiDateFormat, displayDateFormat } from '../../shared/dayjs';
 
 import { Form, Select, Button, DatePicker, Typography } from 'antd';
 
-import { type CurrenciesFilter, getCurrencyValues } from '../../entities/currencies';
+import { type CurrenciesFilter } from '../../entities/currencies';
 
+import { getCurrencyValues } from '../../entities/currencies';
 import { useGetAxiosRequestResult } from '../../shared/axios-result';
 
 import { showErrorMessage } from '../../shared/alerts';

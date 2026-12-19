@@ -1,8 +1,10 @@
 import type { EntitiesIds } from '../../../common/models';
 import type { DepartmentsFilter, Department, DepartmentToAdd } from '../../models';
-import { getDepartments, addDepartment, removeDepartments } from '../../api';
 import type { NullableFields } from '../../../../shared/nullable-fields-type';
+
+import { getDepartments, addDepartment, removeDepartments } from '../../api';
 import { AxiosRequestResult } from '../../../../shared/axios-result';
+
 import { makeAutoObservable } from 'mobx';
 
 
