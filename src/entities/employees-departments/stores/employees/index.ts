@@ -158,6 +158,8 @@ export class EmployeesStore {
             salary: this.addEmployeeModalData.salary!
         })
         .then(async () => {
+            if (this._addEmployee.error)
+                return;
             this._addEmployeeModalVisible = false;
             this.resetAddEmployeeModalData();
             await this.updateEmployees();

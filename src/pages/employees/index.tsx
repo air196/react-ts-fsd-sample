@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 
 import dayjs from 'dayjs';
@@ -13,7 +13,7 @@ import type { Employee } from '../../entities/employees-departments';
 
 import { AddEmployeeModal } from '../../entities/employees-departments/ui/employees/add-employee-modal';
 
-import { showErrorMessage } from '../../shared/alerts';
+import { showErrorMessage, showSuccessMessage } from '../../shared/alerts';
 
 import Header from '../../widgets/header';
 
@@ -23,8 +23,6 @@ import './index.scss';
 export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => {
 
     const { Title } = Typography;
-
-    const tempDepartmentsIdsRef = useRef(store.employeesFilter.departments);
 
     useEffect(() => {
         if (!store.departmentsLoadingError)
@@ -37,12 +35,6 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
             return;
         showErrorMessage(`При загрузке сотрудников произошла ошибка: ${store.employeesLoadingError.message ?? ''}`);
     }, [store.employeesLoadingError]);
-
-    useEffect(() => {
-        if (!store.employeesRemovingError)
-            return;
-        showErrorMessage(`При удалении сотрудников произошла ошибка: ${store.employeesRemovingError.message ?? ''}`);
-    }, [store.employeesRemovingError]);
 
     return <>
         <title>Сотрудники</title>
@@ -60,25 +52,23 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                         <Input
                             id='employees-filter-form-fio'
                             type='text'
-                            key={store.employeesFilter.searchByFio ?? ''}
-                            defaultValue={store.employeesFilter.searchByFio ?? ''}
                             allowClear
                             placeholder='Не указано'
-                            onBlur={e => store.employeesFilter.searchByFio = e.target.value ?? ''}
+                            value={store.employeesFilter.searchByFio}
+                            onChange={e => store.employeesFilter.searchByFio = e.target.value}
                         />
                     </Form.Item>
                     <Form.Item label='Дата рождения'>
                         <DatePicker.RangePicker
                             id='employees-filter-form-birth-date'
-                            key={`date-range-picker-${store.employeesFilter.birthDate?.start ?? 'unset'}-${store.employeesFilter.birthDate?.end ?? 'unset'}`}
-                            defaultValue={[
-                                store.employeesFilter.birthDate?.start ? dayjs(store.employeesFilter.birthDate.start, apiDateFormat) : undefined,
-                                store.employeesFilter.birthDate?.end ? dayjs(store.employeesFilter.birthDate.end, apiDateFormat) : undefined
-                            ]}
                             mode={['date', 'date']}
                             allowClear
                             allowEmpty
                             format={val => val.format(displayDateFormat)}
+                            value={[
+                                store.employeesFilter.birthDate?.start ? dayjs(store.employeesFilter.birthDate.start, apiDateFormat) : undefined,
+                                store.employeesFilter.birthDate?.end ? dayjs(store.employeesFilter.birthDate.end, apiDateFormat) : undefined
+                            ]}
                             onChange={dates => store.employeesFilter.birthDate = !dates ? undefined : {
                                 start: dates[0] ? dates[0].format(apiDateFormat) : undefined,
                                 end: dates[1] ? dates[1].format(apiDateFormat) : undefined
@@ -89,15 +79,14 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                     <Form.Item label='Дата приема'>
                         <DatePicker.RangePicker
                             id='employees-filter-form-hire-date'
-                            key={`date-range-picker-${store.employeesFilter.hireDate?.start ?? 'unset'}-${store.employeesFilter.hireDate?.end ?? 'unset'}`}
-                            defaultValue={[
-                                store.employeesFilter.hireDate?.start ? dayjs(store.employeesFilter.hireDate.start, apiDateFormat) : undefined,
-                                store.employeesFilter.hireDate?.end ? dayjs(store.employeesFilter.hireDate.end, apiDateFormat) : undefined
-                            ]}
                             mode={['date', 'date']}
                             allowClear
                             allowEmpty
                             format={val => val.format(displayDateFormat)}
+                            value={[
+                                store.employeesFilter.hireDate?.start ? dayjs(store.employeesFilter.hireDate.start, apiDateFormat) : undefined,
+                                store.employeesFilter.hireDate?.end ? dayjs(store.employeesFilter.hireDate.end, apiDateFormat) : undefined
+                            ]}
                             onChange={dates => {
                                 store.employeesFilter.hireDate = !dates ? undefined : {
                                     start: dates[0] ? dates[0].format(apiDateFormat) : undefined,
@@ -110,16 +99,14 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                     <Form.Item label='Отделы'>
                         <Select
                             id='employees-filter-form-departments'
-                            key={store.employeesFilter.departments?.join('/') ?? 'empty'}
-                            defaultValue={store.employeesFilter.departments}
                             options={store.departments?.data.map(d => { return { value: d.id, label: d.name } }) ?? []}
                             mode='multiple'
                             allowClear
                             placeholder='Не указаны'
                             showSearch={{ optionFilterProp: 'label' }}
                             loading={store.departmentsLoading}
-                            onChange={ids => tempDepartmentsIdsRef.current = ids}
-                            onBlur={() => store.employeesFilter.departments = tempDepartmentsIdsRef.current}
+                            value={store.employeesFilter.departments}
+                            onChange={ids => store.employeesFilter.departments = ids}
                         />
                     </Form.Item>
                     <Form.Item>
@@ -187,7 +174,15 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                                 icon={<DeleteOutlined />}
                                 onClick={async () => {
                                     await store.removeEmployees({ids: [row.id]})
-                                    .then(async () => await store.updateEmployees());
+                                    .then(async () => {
+                                        if (!store.employeesRemovingError)
+                                        {
+                                            showSuccessMessage(`Сотрудник ${row.fio} удалён`, '');
+                                            await store.updateEmployees();
+                                        }
+                                        else
+                                            showErrorMessage(`При удалении сотрудника произошла ошибка: ${store.employeesRemovingError.message ?? ''}`);
+                                    })
                                 }}
                             />
                         }
