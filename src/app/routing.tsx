@@ -2,7 +2,10 @@ import { lazy } from 'react';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 
+import { Routes as PagesRoutes } from '../shared/config';
+
 import { lazyComponentWithStore } from '../shared/lazy-component-with-store';
+
 import { MainLayout } from './layouts/main';
 
 
@@ -21,9 +24,9 @@ export const Routing = () => {
     return <BrowserRouter>
         <Routes>
             <Route element={<MainLayout />}>
-                <Route path='employees' element={<LazyEmployeesPage />} />
-                <Route path='departments' element={<LazyDepartmentsPage />} />
-                <Route path='currencies' element={<LazyCurrenciesPage />} />
+                <Route path={PagesRoutes.Employees} element={<LazyEmployeesPage />} />
+                <Route path={PagesRoutes.Departments} element={<LazyDepartmentsPage />} />
+                <Route path={PagesRoutes.Currencies} element={<LazyCurrenciesPage />} />
             </Route>
             
             <Route path='*' element={<Navigate to='/departments' />} />
