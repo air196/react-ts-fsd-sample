@@ -14,10 +14,12 @@ export const Sidebar = () => {
     const navigate = useNavigate();
     
     return <Sider
+        id='main-menu-sidebar-sider'
         title='Навигация'
         theme='light'
     >
         <Menu
+            id='main-menu-sidebar-menu'
             theme='light'
             mode='inline'
             items={[
