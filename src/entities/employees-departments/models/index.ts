@@ -35,10 +35,13 @@ export type EmployeeToAdd = {
     salary: number
 }
 
-export type EmployeesFilter = {
+export type EmployeesExportFilter = {
     searchByFio?: string
     birthDate?: OptionalDatesRange
     hireDate?: OptionalDatesRange
     departments?: number[]
+}
+
+export type EmployeesFilter = EmployeesExportFilter & {
     pagination: Pagination
 }

@@ -2,7 +2,7 @@ import type { EntitiesIds } from '../../../common/models';
 import type { DepartmentsFilter, Employee, EmployeesFilter, EmployeeToAdd } from '../../models';
 import type { NullableFields } from '../../../../shared/nullable-fields-type';
 
-import { addEmployee, getDepartments, getEmployees, removeEmployees } from '../../api';
+import { addEmployee, getDepartments, getEmployees, exportEmployees, removeEmployees } from '../../api';
 import { AxiosRequestResult } from '../../../../shared/axios-result';
 
 import { makeAutoObservable } from 'mobx';
@@ -88,6 +88,45 @@ export class EmployeesStore {
 
     async updateEmployees() {
         await this._employees.execute(this.employeesFilter);
+    }
+
+
+    private _exporEmployees = new AxiosRequestResult(exportEmployees, true);
+
+    get exportedEmployees() {
+        return this._exporEmployees.result;
+    }
+
+    get exportedEmployeesFileName() {
+        if (!this._exporEmployees.result)
+            return undefined;
+        const defaultFilename = 'default.xlsx';
+        if (!this._exporEmployees.headers)
+            return defaultFilename;
+        const dispHeaderName = 'Content-Disposition';
+        const disp = this._exporEmployees.headers[dispHeaderName] ?? this._exporEmployees.headers[dispHeaderName.toLowerCase()] ?? undefined;
+        if (!disp)
+            return defaultFilename;
+        const utf8Match = disp.match(/filename\*=UTF-8''([^;]+)/i);
+        const asciiMatch = disp.match(/filename="?([^";]+)"?/i);
+        if (utf8Match?.[1]) {
+            return decodeURIComponent(utf8Match[1]);
+        } else if (asciiMatch?.[1]) {
+            return asciiMatch[1];
+        }
+        return defaultFilename;
+    }
+    
+    get employeesExporting() {
+        return this._exporEmployees.loading;
+    }
+    
+    get employeesExportingError() {
+        return this._exporEmployees.error;
+    }
+
+    async exportEmployees() {
+        await this._exporEmployees.execute(this.employeesFilter);
     }
 
 

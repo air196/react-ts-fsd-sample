@@ -16,6 +16,7 @@ import { AddEmployeeModal } from '../../entities/employees-departments/ui/employ
 import { showErrorMessage, showSuccessMessage } from '../../shared/alerts';
 
 import './index.scss';
+import { downloadBlob } from '../../shared/download-blob';
 
 
 export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => {
@@ -33,6 +34,12 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
             return;
         showErrorMessage(`При загрузке сотрудников произошла ошибка: ${store.employeesLoadingError.message ?? ''}`);
     }, [store.employeesLoadingError]);
+
+    useEffect(() => {
+        if (!store.employeesExportingError)
+            return;
+        showErrorMessage(`При экспорте сотрудников произошла ошибка: ${store.employeesExportingError.message ?? ''}`);
+    }, [store.employeesExportingError]);
 
     return <>
         <title>Сотрудники</title>
@@ -121,6 +128,18 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                                     await store.updateEmployees();
                                 }}
                             >Сбросить</Button>
+                            <Button
+                                id='employees-filter-form-button-export'
+                                type='default'
+                                onClick={async () => {
+                                    await store.exportEmployees()
+                                    .then(() => {
+                                        if (store.employeesExportingError)
+                                            return;
+                                        downloadBlob(store.exportedEmployees!, store.exportedEmployeesFileName!);
+                                    });
+                                }}
+                            >Экспорт</Button>
                         </div>
                     </Form.Item>
                 </Form>

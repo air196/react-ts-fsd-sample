@@ -1,4 +1,4 @@
-import type { DepartmentToAdd, Department, DepartmentsFilter, EmployeeToAdd, Employee, EmployeesFilter } from '../models';
+import type { DepartmentToAdd, Department, DepartmentsFilter, EmployeeToAdd, Employee, EmployeesFilter, EmployeesExportFilter } from '../models';
 import type { PaginatedResult, EntitiesIds } from '../../common/models';
 
 import axiosInstance from '../../../shared/axios';
@@ -24,6 +24,10 @@ export async function addEmployee(employee: EmployeeToAdd) {
 
 export async function getEmployees(filter: EmployeesFilter) {
     return await axiosInstance.post<PaginatedResult<Employee>>(`${urlPrefix}/get_employees`, filter);
+}
+
+export async function exportEmployees(filter: EmployeesExportFilter) {
+    return await axiosInstance.post<Blob>(`${urlPrefix}/export_employees`, filter, { responseType: 'blob' });
 }
 
 export async function removeEmployees(employeesToRemove: EntitiesIds) {
