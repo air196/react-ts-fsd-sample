@@ -136,7 +136,7 @@ export const EmployeesPage = observer(({ store }: { store: EmployeesStore }) => 
                                     .then(() => {
                                         if (store.employeesExportingError)
                                             return;
-                                        downloadBlob(store.exportedEmployees!, store.exportedEmployeesFileName!);
+                                        downloadBlob(store.exportedEmployeesFileData!, store.exportedEmployeesFileName!);
                                     });
                                 }}
                             >Экспорт</Button>

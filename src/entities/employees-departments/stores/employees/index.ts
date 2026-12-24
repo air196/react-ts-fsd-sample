@@ -93,7 +93,7 @@ export class EmployeesStore {
 
     private _exporEmployees = new AxiosRequestResult(exportEmployees, true);
 
-    get exportedEmployees() {
+    get exportedEmployeesFileData() {
         return this._exporEmployees.result;
     }
 
