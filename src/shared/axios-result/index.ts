@@ -1,11 +1,14 @@
 import { useState, useSyncExternalStore } from 'react';
 import { makeAutoObservable, runInAction, type AnnotationsMap, type CreateObservableOptions } from 'mobx';
 
-import type { AxiosResponse, AxiosError } from 'axios';
+import { AxiosHeaders, type AxiosResponse, type AxiosError } from 'axios';
+
+export type ResponseHeadersDict = Record<string, string>;
 
 
 export class AxiosRequestResult<TData, TParams extends unknown[] = [], TError = AxiosError> {
     result: TData | undefined = undefined;
+    headers: ResponseHeadersDict | undefined = undefined;
     loading: boolean = false;
     error: TError | undefined = undefined;
 
@@ -35,6 +38,15 @@ export class AxiosRequestResult<TData, TParams extends unknown[] = [], TError = 
                 } as CreateObservableOptions
             );
         }
+    }
+
+    private getHeadersDict(rawHeaders: AxiosResponse['headers']): ResponseHeadersDict {
+        if (rawHeaders instanceof AxiosHeaders) {
+            return rawHeaders.toJSON(true) as ResponseHeadersDict;
+        }
+        return Object.fromEntries(
+            Object.entries(rawHeaders).map(([key, val]) => [key.toLowerCase(), String(val)])
+        );
     }
 
     private updateState(updater: () => void) {
@@ -67,14 +79,19 @@ export class AxiosRequestResult<TData, TParams extends unknown[] = [], TError = 
 
         try {
             const response = await this.apiFunc(...args);
+            const normalizedHeaders = this.getHeadersDict(response.headers);
+
             this.updateState(() => {
                 this.result = response.data;
+                this.headers = normalizedHeaders;
             });
+
             return response.data;
         } catch (err) {
             this.updateState(() => {
                 this.error = err as TError;
                 this.result = undefined;
+                this.headers = undefined;
             });
             return undefined;
         } finally {
@@ -87,6 +104,7 @@ export class AxiosRequestResult<TData, TParams extends unknown[] = [], TError = 
     reset = (): void => {
         this.updateState(() => {
             this.result = undefined;
+            this.headers = undefined;
             this.loading = false;
             this.error = undefined;
         });
